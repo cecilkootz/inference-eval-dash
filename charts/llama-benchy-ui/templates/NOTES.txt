@@ -1,0 +1,21 @@
+llama-benchy UI has been installed.
+
+Frontend service:
+  {{ include "llama-benchy-ui.frontendName" . }}:{{ .Values.frontend.service.port }}
+
+Backend service:
+  {{ include "llama-benchy-ui.backendName" . }}:{{ .Values.backend.service.port }}
+
+{{- if and .Values.gateway.enabled .Values.httpRoute.enabled }}
+Gateway API exposure is enabled through HTTPRoute:
+  {{ include "llama-benchy-ui.fullname" . }}
+{{- if .Values.gateway.create }}
+
+This release also created Gateway:
+  {{ include "llama-benchy-ui.gatewayName" . }}
+{{- else }}
+
+The HTTPRoute references Gateway:
+  {{ include "llama-benchy-ui.gatewayName" . }}
+{{- end }}
+{{- end }}

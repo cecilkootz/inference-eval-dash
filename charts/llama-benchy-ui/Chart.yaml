@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llama-benchy-ui
+description: Web UI for running, tracking, importing, and comparing LLM benchmarks.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

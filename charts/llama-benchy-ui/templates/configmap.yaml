@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "llama-benchy-ui.configName" . }}
+  labels:
+    {{- include "llama-benchy-ui.labels" . | nindent 4 }}
+data:
+  config.yaml: |
+    ai:
+      base_url: {{ .Values.config.ai.baseUrl | quote }}
+      api_key: ""
+      model: {{ .Values.config.ai.model | quote }}
+      max_tokens: {{ .Values.config.ai.maxTokens }}
+    benchmark:
+      timeout: {{ .Values.config.benchmark.timeout }}
+    logging:
+      level: {{ .Values.config.logging.level | quote }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "llama-benchy-ui.nginxConfigName" . }}
+  labels:
+    {{- include "llama-benchy-ui.labels" . | nindent 4 }}
+data:
+  default.conf: |
+    server {
+        listen 80;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        location /api/ {
+            proxy_pass http://{{ include "llama-benchy-ui.backendName" . }}:{{ .Values.backend.service.port }};
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host $host;
+            proxy_buffering off;
+            proxy_cache off;
+            proxy_read_timeout 86400s;
+        }
+
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+    }

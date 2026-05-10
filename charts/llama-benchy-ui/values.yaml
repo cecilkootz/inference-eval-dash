@@ -1,0 +1,88 @@
+nameOverride: ""
+fullnameOverride: ""
+
+imagePullSecrets: []
+
+backend:
+  image:
+    repository: llama-benchy-ui-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8000
+  resources: {}
+  podAnnotations: {}
+  podSecurityContext: {}
+  securityContext: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  env: []
+
+frontend:
+  image:
+    repository: llama-benchy-ui-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 80
+  resources: {}
+  podAnnotations: {}
+  podSecurityContext: {}
+  securityContext: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+persistence:
+  enabled: true
+  accessModes:
+    - ReadWriteOnce
+  size: 10Gi
+  storageClassName: ""
+  annotations: {}
+  existingClaim: ""
+
+config:
+  ai:
+    baseUrl: ""
+    model: ""
+    maxTokens: 32768
+  benchmark:
+    timeout: 14400
+  logging:
+    level: debug
+
+ai:
+  apiKey: ""
+  existingSecret: ""
+  existingSecretKey: AI_API_KEY
+
+gateway:
+  enabled: true
+  create: false
+  name: ""
+  namespace: ""
+  className: ""
+  annotations: {}
+  labels: {}
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+
+httpRoute:
+  enabled: true
+  annotations: {}
+  labels: {}
+  hostnames: []
+  parentRefs: []
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /

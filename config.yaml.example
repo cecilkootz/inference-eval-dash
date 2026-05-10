@@ -1,0 +1,20 @@
+# llama-benchy UI configuration
+
+# AI explanation settings (OpenAI-compatible endpoint)
+ai:
+  # Base URL for the OpenAI-compatible API (e.g., http://localhost:11434/v1 for Ollama)
+  base_url: "https://litellm.home.ioports.net/v1"
+  # API key (leave empty if not required)
+  api_key: ""
+  # Model to use for explanations
+  model: "nemotraon-3-super-120b-a12b"
+  # Max tokens for AI response
+  max_tokens: 32768
+
+# Benchmark defaults
+benchmark:
+  timeout: 14400  # seconds (4 hours)
+
+# Logging configuration
+logging:
+  level: debug  # debug, info, warning, error

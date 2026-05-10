@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/llama_benchy.db
+      - BENCHMARK_TIMEOUT=14400
+      # AI config can also be set via environment variables:
+      # - AI_BASE_URL=https://api.openai.com/v1
+      # - AI_API_KEY=sk-...
+      # - AI_MODEL=gpt-4o-mini
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/benchmarks')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
